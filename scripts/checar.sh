@@ -19,7 +19,10 @@ if [ ! -f "$CSV" ]; then
 fi
 
 for url in "${URLS[@]}"; do
-  http_code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$url" || echo "000")"
+  http_code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$url" 2>/dev/null)"
+  if [ -z "$http_code" ]; then
+    http_code="000"
+  fi
 
   # 401/403 contam como "no ar" (e autenticacao, nao queda) - mesmo criterio do mlima-vigia
   case "$http_code" in
@@ -33,8 +36,9 @@ for url in "${URLS[@]}"; do
   echo "${TS},${url},${http_code},${resultado}" >> "$CSV"
 
   titulo="Fora do ar: ${url}"
+  titulo_escapado="$(printf '%s' "$titulo" | sed 's/\\/\\\\/g; s/"/\\"/g')"
   issue_aberta="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --json number,title \
-    --jq --arg t "$titulo" '.[] | select(.title==$t) | .number' | head -n1)"
+    --jq ".[] | select(.title==\"${titulo_escapado}\") | .number" | head -n1)"
 
   if [ "$resultado" = "falha" ] && [ "$anterior" = "falha" ]; then
     if [ -z "$issue_aberta" ]; then
