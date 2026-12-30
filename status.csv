@@ -154,3 +154,8 @@ timestamp,url,http_code,resultado
 2026-12-30T03:23:14Z,https://m.mlimacontrol.com,302,ok
 2026-12-30T03:23:14Z,https://mlimabiogas.com.br,200,ok
 2026-12-30T03:23:14Z,https://loja.mlimabiogas.com.br,200,ok
+2026-12-30T11:03:21Z,https://v2.mlimacontrol.com,000,falha
+2026-12-30T11:03:21Z,https://infra.mlimacontrol.com,000,falha
+2026-12-30T11:03:21Z,https://m.mlimacontrol.com,000,falha
+2026-12-30T11:03:21Z,https://mlimabiogas.com.br,000,falha
+2026-12-30T11:03:21Z,https://loja.mlimabiogas.com.br,000,falha
